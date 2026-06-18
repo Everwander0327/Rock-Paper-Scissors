@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+</body>
+<script>
+    function getComputerChoice(){
+    const computerChoice = Math.floor(Math.random() * 3 + 1);
+    
+    if(computerChoice == 1){
+        return "rock";
+    }
+    else if(computerChoice == 2){
+        return "paper";
+    }
+    else if(computerChoice == 3){
+        return "scissors";
+    }
+}
+
+function getHumanChoice(){
+    return prompt("please select a bet(Rock, Paper, Scissors): ");
+}
+
+
+function playGame(){
+    let computerScore = 0;
+    let humanScore = 0;
+    let round = 0;
+
+    function playRound(humanChoice, computerChoice){
+        humanChoice = humanChoice.toLowerCase();
+        
+        if(humanChoice == "rock" && computerChoice == "scissors" || humanChoice == "paper" && computerChoice == "rock" || humanChoice == "scissors" && computerChoice == "paper"){
+            console.log("Round ", round + 1,": You win! ", humanChoice, " Beats ", computerChoice);
+            humanScore++;
+        }
+        else if(computerChoice == "rock" && humanChoice == "scissors" || computerChoice == "paper" && humanChoice == "rock" || computerChoice == "scissors" && humanChoice == "paper"){
+            console.log("Round ", round + 1,": You lose! ", computerChoice, " Beats ", humanChoice);
+            computerScore++;
+        }
+        else{
+            console.log("Round ", round + 1,": it's a tie! ", humanChoice, " and ", computerChoice, " is same!");
+        }
+        console.log("Round ", round + 1, "Scoreboard: ", "You: ", humanScore, " | Computer: ", computerScore);
+        round++;
+    }
+
+
+        
+    const computerSelection1 = getComputerChoice();
+    const humanSelection1 = getHumanChoice();
+    playRound(humanSelection1, computerSelection1);
+    
+    const computerSelection2 = getComputerChoice();
+    const humanSelection2 = getHumanChoice();
+    playRound(humanSelection2, computerSelection2);
+    
+    const computerSelection3 = getComputerChoice();
+    const humanSelection3 = getHumanChoice();
+    playRound(humanSelection3, computerSelection3);
+    
+    const computerSelection4 = getComputerChoice();
+    const humanSelection4 = getHumanChoice();
+    playRound(humanSelection4, computerSelection4);
+    
+    const computerSelection5 = getComputerChoice();
+    const humanSelection5 = getHumanChoice();
+    playRound(humanSelection5, computerSelection5);
+
+
+    if(humanScore > computerScore){
+        console.log("You Win!!!, You Scored:", humanScore," vs ", computerScore," Congratulations!");
+    }
+    else if(computerScore > humanScore){
+        console.log("You Lose!!!, You Scored:", humanScore," vs ", computerScore," Better Luck Next time!");
+    }
+    else{
+        console.log("It's a tie!!! You Scored:", humanScore," vs ", computerScore," Try Again!")
+    }
+}
+
+playGame();
+</script>
+</html>
